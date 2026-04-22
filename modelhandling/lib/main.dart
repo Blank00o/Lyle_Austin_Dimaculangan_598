@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:modelhandling/screen/login_screen.dart';
-import 'package:modelhandling/screen/dashboard_screen.dart';
-import 'package:modelhandling/screen/studentlist.dart';
+import 'package:modelhandling/screen/chat_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Supabase.initialize(
-    url: "https://wbiadxqitbcssbhlkyxa.supabase.co",
+    url: "https://odrjpyyesqhhrfaaqbsg.supabase.co",
     anonKey:
-        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndiaWFkeHFpdGJjc3NiaGxreXhhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU2MTM0NTYsImV4cCI6MjA5MTE4OTQ1Nn0.QqfPqKnZju0gShVgH2Fmh_oFg2l2jDU1a9OcK2_Icwg",
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9kcmpweXllc3FoaHJmYWFxYnNnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY4MTgwMjksImV4cCI6MjA5MjM5NDAyOX0.nrKJKJcn-8qmtEY4TXuMpoMnTJrgb-n3WVtzgfzpJEY",
   );
 
   runApp(const MyApp());
@@ -22,8 +20,10 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: LoginPage(),
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+      ),
+      home: ChatPage(username: 'Lyle'),
     );
   }
 }
